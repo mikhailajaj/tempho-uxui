@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tempho — List Your Property, Earn Reliable Income</title>
+  <meta name="description" content="Tempho connects homeowners with verified, pre-screened renters. No vacancies, no hassle — earn stable monthly rental income.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
+  <style>
+    /* ─── RESET ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* ─── TOKENS ─────────────────────────────────────── */
+    :root {
+      --bg:        #0C0B09;
+      --bg-2:      #111009;
+      --bg-card:   #181610;
+      --bg-hover:  #1E1C15;
+      --amber:     #E8A54B;
+      --amber-hi:  #F5B85C;
+      --amber-lo:  rgba(232,165,75,.08);
+      --amber-mid: rgba(232,165,75,.18);
+      --amber-glow:rgba(232,165,75,.22);
+      --green:     #3D8A5A;
+      --green-lo:  rgba(61,138,90,.12);
+      --text:      #EFE9DC;
+      --text-2:    #BDB5A4;
+      --text-3:    #7A7469;
+      --text-4:    #3E3A34;
+      --border:    rgba(255,255,255,.06);
+      --border-a:  rgba(232,165,75,.22);
+      --display:   'Fraunces', Georgia, serif;
+      --body:      'DM Sans', system-ui, sans-serif;
+      --ease:      cubic-bezier(.16,1,.3,1);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 999;
+      opacity: .03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+    }
+
+    /* ─── UTILITY ─────────────────────────────────────── */
+    .max { max-width: 1240px; margin: 0 auto; padding: 0 64px; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 18px;
+    }
+
+    .h2 {
+      font-family: var(--display);
+      font-size: clamp(36px, 3.6vw, 54px);
+      font-weight: 700; line-height: 1.08;
+      letter-spacing: -.03em; color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      font-size: 18px; color: var(--text-2);
+      line-height: 1.7; max-width: 560px;
+    }
+
+    /* scroll-reveal */
+    .r { opacity: 0; transform: translateY(28px);
+         transition: opacity .75s var(--ease), transform .75s var(--ease); }
+    .r.in  { opacity: 1; transform: none; }
+    .r.d1  { transition-delay: .1s; }
+    .r.d2  { transition-delay: .2s; }
+    .r.d3  { transition-delay: .3s; }
+    .r.d4  { transition-delay: .4s; }
+    .r.d5  { transition-delay: .5s; }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 72px; padding: 0 64px;
+      display: flex; align-items: center; gap: 40px;
+      background: rgba(12,11,9,.82);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      transition: border-color .4s;
+    }
+    nav.scrolled { border-color: var(--border-a); }
+
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo img { height: 36px; width: auto; display: block; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 32px; margin-left: auto;
+    }
+    .nav-links a {
+      font-size: 14px; font-weight: 500; color: var(--text-3);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 26px; border-radius: 100px;
+      font-family: var(--body); font-size: 14px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: all .28s var(--ease);
+    }
+    .btn-amber { background: var(--amber); color: #0C0B09; }
+    .btn-amber:hover {
+      background: var(--amber-hi);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px var(--amber-glow);
+    }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,.18);
+      background: rgba(255,255,255,.04);
+      transform: translateY(-2px);
+    }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 60px;
+      padding: 72px 64px 0;
+      overflow: hidden;
+    }
+
+    /* Ambient orbs */
+    .hero-orb-1 {
+      position: absolute; top: -120px; right: -80px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(232,165,75,.13) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .hero-orb-2 {
+      position: absolute; bottom: -180px; left: -60px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(61,138,90,.07) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; padding: 80px 0; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 100px;
+      background: var(--amber-lo); border: 1px solid var(--border-a);
+      margin-bottom: 32px;
+      opacity: 0; animation: fadeUp .8s var(--ease) .1s forwards;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--amber);
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
+    .hero-badge span { font-size: 12px; font-weight: 500; color: var(--amber); letter-spacing: .03em; }
+
+    .hero-h1 {
+      font-family: var(--display);
+      font-size: clamp(48px, 5.6vw, 82px);
+      font-weight: 800; line-height: 1.02;
+      letter-spacing: -.04em; color: var(--text);
+      margin-bottom: 10px;
+      opacity: 0; animation: fadeUp .9s var(--ease) .2s forwards;
+    }
+    .hero-h1 em { font-style: italic; color: var(--amber); }
+
+    .hero-rule {
+      width: 52px; height: 3px; border-radius: 3px;
+      background: var(--amber); margin-bottom: 28px;
+      opacity: 0; animation: slideRight .8s var(--ease) .35s forwards;
+    }
+
+    .hero-sub {
+      font-size: 18px; color: var(--text-2); line-height: 1.7;
+      max-width: 500px; margin-bottom: 40px;
+      opacity: 0; animation: fadeUp .8s var(--ease) .4s forwards;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 52px;
+      opacity: 0; animation: fadeUp .8s var(--ease) .5s forwards;
+    }
+    .btn-hero-primary {
+      padding: 17px 38px; font-size: 16px;
+      box-shadow: 0 0 0 0 var(--amber-glow);
+      animation: glowPulse 3s ease-in-out 1.5s infinite;
+    }
+    @keyframes glowPulse {
+      0%,100%{ box-shadow:0 0 0 0 var(--amber-glow); }
+      50%{ box-shadow:0 0 0 12px rgba(232,165,75,0); }
+    }
+    .btn-hero-secondary { padding: 17px 38px; font-size: 16px; }
+
+    .hero-stats {
+      display: flex; align-items: center; gap: 32px;
+      opacity: 0; animation: fadeUp .8s var(--ease) .65s forwards;
+    }
+    .h-stat { display: flex; flex-direction: column; gap: 2px; }
+    .h-stat-num {
+      font-family: var(--display); font-size: 26px; font-weight: 700;
+      color: var(--amber); line-height: 1.1; letter-spacing: -.02em;
+    }
+    .h-stat-label { font-size: 12px; color: var(--text-3); letter-spacing: .02em; }
+    .h-divider { width: 1px; height: 32px; background: var(--border); }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative; height: 580px; z-index: 1;
+      opacity: 0; animation: fadeLeft 1s var(--ease) .3s forwards;
+    }
+    .hero-img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 24px; display: block;
+    }
+    .hero-img-overlay {
+      position: absolute; inset: 0; border-radius: 24px;
+      background: linear-gradient(to bottom, transparent 55%, rgba(12,11,9,.45) 100%);
+    }
+
+    /* Floating card */
+    .float-card {
+      position: absolute; bottom: 36px; left: -28px;
+      background: rgba(18,16,12,.9); border: 1px solid var(--border-a);
+      border-radius: 16px; padding: 18px 22px;
+      backdrop-filter: blur(16px); z-index: 2;
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .fc-label  { font-size: 10px; font-weight: 600; letter-spacing: .09em; color: var(--text-3); text-transform: uppercase; margin-bottom: 4px; }
+    .fc-value  { font-family: var(--display); font-size: 26px; font-weight: 700; color: var(--amber); line-height: 1.1; }
+    .fc-change { font-size: 12px; color: var(--green); margin-top: 4px; font-weight: 500; }
+
+    @keyframes fadeUp      { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:none} }
+    @keyframes fadeLeft    { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:none} }
+    @keyframes slideRight  { from{opacity:0;transform:translateX(-14px)} to{opacity:1;transform:none} }
+
+    /* ─── SECTION SHELL ───────────────────────────────── */
+    .section { padding: 112px 0; }
+    .section-alt { background: var(--bg-2); }
+    .section-head { margin-bottom: 64px; }
+
+    /* ─── PROBLEMS ─────────────────────────────────────── */
+    .prob-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .prob-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px;
+      position: relative; overflow: hidden;
+      transition: border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .prob-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--amber), transparent);
+      opacity: 0; transition: opacity .35s;
+    }
+    .prob-card:hover { border-color: var(--border-a); transform: translateY(-5px); box-shadow: 0 24px 52px rgba(0,0,0,.45); }
+    .prob-card:hover::before { opacity: 1; }
+    .prob-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 22px;
+    }
+    .ic-org { background: rgba(220,100,40,.1); }
+    .ic-teal{ background: rgba(40,160,150,.1); }
+    .ic-purp{ background: rgba(140,80,200,.1); }
+    .prob-title {
+      font-family: var(--display); font-size: 21px; font-weight: 600;
+      letter-spacing: -.02em; color: var(--text); margin-bottom: 12px;
+    }
+    .prob-desc { font-size: 15px; color: var(--text-3); line-height: 1.72; }
+
+    /* ─── HOW IT WORKS ────────────────────────────────── */
+    .hiw-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 96px; align-items: center;
+    }
+    .hiw-steps { display: flex; flex-direction: column; gap: 0; }
+    .hiw-step  { display: flex; gap: 22px; }
+    .hiw-step-track {
+      display: flex; flex-direction: column; align-items: center;
+      flex-shrink: 0; padding-bottom: 40px;
+    }
+    .hiw-step:last-child .hiw-step-track { padding-bottom: 0; }
+    .step-circle {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display); font-size: 19px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-circle.active  { background: var(--amber); color: #0C0B09; }
+    .step-circle.passive { border: 2px solid var(--border); color: var(--text-3); }
+    .step-line {
+      width: 1px; flex: 1; margin-top: 8px; min-height: 28px;
+      background: linear-gradient(to bottom, rgba(232,165,75,.3), transparent);
+    }
+    .hiw-step:last-child .step-line { display: none; }
+    .hiw-body { padding-top: 10px; }
+    .hiw-title {
+      font-family: var(--display); font-size: 20px; font-weight: 600;
+      letter-spacing: -.02em; color: var(--text); margin-bottom: 8px;
+    }
+    .hiw-desc { font-size: 15px; color: var(--text-3); line-height: 1.72; }
+    .hiw-photo {
+      border-radius: 22px; overflow: hidden; height: 500px;
+    }
+    .hiw-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ─── BENEFITS ─────────────────────────────────────── */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: auto;
+      gap: 14px;
+    }
+    .b-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 30px 32px;
+      transition: border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .b-card:hover { border-color: var(--border-a); transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,.4); }
+    .b-card.gold  { background: var(--amber); border-color: transparent; }
+    .b-card.gold:hover { background: var(--amber-hi); box-shadow: 0 20px 48px var(--amber-glow); }
+    .b1 { grid-column: span 5; }
+    .b2 { grid-column: span 7; }
+    .b3 { grid-column: span 4; }
+    .b4 { grid-column: span 4; }
+    .b5 { grid-column: span 4; }
+    .b-tag {
+      display: inline-flex; align-items: center; padding: 4px 10px;
+      border-radius: 100px; font-size: 10px; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .tag-g { background: var(--green-lo); color: var(--green); }
+    .tag-p { background: rgba(140,80,200,.12); color: #A070D8; }
+    .b-big {
+      font-family: var(--display); font-size: 54px; font-weight: 800;
+      letter-spacing: -.05em; line-height: 1; color: #0C0B09; margin-bottom: 6px;
+    }
+    .b-title {
+      font-family: var(--display); font-size: 19px; font-weight: 600;
+      letter-spacing: -.02em; color: var(--text); margin-bottom: 10px;
+    }
+    .b-card.gold .b-title { color: #0C0B09; }
+    .b-card.gold .b-title-sub { color: rgba(12,11,9,.6); }
+    .b-desc { font-size: 14px; color: var(--text-3); line-height: 1.68; }
+    .b-card.gold .b-desc { color: rgba(12,11,9,.55); }
+
+    /* ─── TRUST / STATS ───────────────────────────────── */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden; margin-bottom: 80px;
+    }
+    .stat-cell {
+      padding: 48px 36px; position: relative;
+      transition: background .3s;
+    }
+    .stat-cell::after {
+      content: ''; position: absolute; top: 20%; right: 0;
+      width: 1px; height: 60%; background: var(--border);
+    }
+    .stat-cell:last-child::after { display: none; }
+    .stat-cell:hover { background: var(--amber-lo); }
+    .stat-num {
+      font-family: var(--display); font-size: 54px; font-weight: 800;
+      letter-spacing: -.05em; color: var(--amber); line-height: 1.02;
+      margin-bottom: 8px;
+    }
+    .stat-label { font-size: 14px; color: var(--text-3); line-height: 1.5; }
+
+    .partners-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--text-4); margin-bottom: 24px;
+    }
+    .partners-list { display: flex; flex-wrap: wrap; gap: 12px; }
+    .partner-badge {
+      padding: 11px 22px; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 100px;
+      font-size: 14px; font-weight: 500; color: var(--text-3);
+      transition: border-color .25s, color .25s;
+    }
+    .partner-badge:hover { border-color: var(--border-a); color: var(--text-2); }
+
+    /* ─── TESTIMONIALS ────────────────────────────────── */
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .test-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px;
+      transition: border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .test-card.featured { background: var(--amber); border-color: transparent; }
+    .test-card:hover { transform: translateY(-5px); box-shadow: 0 24px 52px rgba(0,0,0,.4); }
+    .test-card.featured:hover { box-shadow: 0 24px 52px var(--amber-glow); }
+    .test-stars { font-size: 15px; color: var(--amber); letter-spacing: 2px; margin-bottom: 20px; }
+    .test-card.featured .test-stars { color: #0C0B09; }
+    .test-quote {
+      font-family: var(--display); font-style: italic;
+      font-size: 16.5px; line-height: 1.68; color: var(--text-2); margin-bottom: 28px;
+    }
+    .test-card.featured .test-quote { color: rgba(12,11,9,.78); }
+    .test-author { display: flex; align-items: center; gap: 12px; }
+    .test-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--bg-hover); border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+      flex-shrink: 0;
+    }
+    .test-card.featured .test-avatar { background: rgba(12,11,9,.15); border-color: transparent; }
+    .test-name { font-size: 14px; font-weight: 600; color: var(--text); }
+    .test-card.featured .test-name { color: #0C0B09; }
+    .test-loc  { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+    .test-card.featured .test-loc  { color: rgba(12,11,9,.5); }
+
+    /* ─── FINAL CTA ───────────────────────────────────── */
+    .cta-section {
+      background: var(--amber);
+      padding: 120px 64px;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute;
+      top: -240px; right: -240px;
+      width: 640px; height: 640px; border-radius: 50%;
+      background: rgba(255,255,255,.09); pointer-events: none;
+    }
+    .cta-section::after {
+      content: ''; position: absolute;
+      bottom: -160px; left: -160px;
+      width: 420px; height: 420px; border-radius: 50%;
+      background: rgba(0,0,0,.06); pointer-events: none;
+    }
+    .cta-inner { max-width: 1240px; margin: 0 auto; position: relative; z-index: 1; }
+    .cta-section .eyebrow { color: rgba(12,11,9,.45); }
+    .cta-h2 {
+      font-family: var(--display);
+      font-size: clamp(44px, 5vw, 72px);
+      font-weight: 800; line-height: 1.04;
+      letter-spacing: -.04em; color: #0C0B09; margin-bottom: 20px;
+    }
+    .cta-sub { font-size: 18px; color: rgba(12,11,9,.6); line-height: 1.7; max-width: 580px; margin-bottom: 44px; }
+    .cta-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn-cta-dark {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 18px 42px; background: #0C0B09; color: var(--amber);
+      font-family: var(--body); font-size: 17px; font-weight: 700;
+      border-radius: 100px; text-decoration: none; border: none; cursor: pointer;
+      transition: all .28s var(--ease);
+    }
+    .btn-cta-dark:hover { background: #1a1710; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,.28); }
+    .btn-cta-outline {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 18px 42px; background: rgba(12,11,9,.14); color: #0C0B09;
+      font-family: var(--body); font-size: 17px; font-weight: 600;
+      border-radius: 100px; text-decoration: none; border: none; cursor: pointer;
+      transition: all .28s var(--ease);
+    }
+    .btn-cta-outline:hover { background: rgba(12,11,9,.24); transform: translateY(-2px); }
+    .cta-reassurance { font-size: 13px; color: rgba(12,11,9,.45); }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: #080706;
+      padding: 72px 64px 40px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 280px 1fr;
+      gap: 80px; max-width: 1240px; margin: 0 auto;
+    }
+    .footer-logo img { height: 32px; width: auto; display: block; margin-bottom: 18px; }
+    .footer-tagline { font-size: 14px; color: var(--text-3); line-height: 1.7; margin-bottom: 24px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .social-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--bg-card); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: var(--text-3);
+      text-decoration: none; transition: all .25s;
+    }
+    .social-icon:hover { border-color: var(--border-a); color: var(--amber); }
+    .footer-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .fn-head { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--text); margin-bottom: 20px; }
+    .fn-links { display: flex; flex-direction: column; gap: 12px; }
+    .fn-links a { font-size: 14px; color: var(--text-3); text-decoration: none; transition: color .2s; }
+    .fn-links a:hover { color: var(--text-2); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 32px; margin-top: 64px; border-top: 1px solid var(--border);
+      max-width: 1240px; margin-left: auto; margin-right: auto;
+    }
+    .footer-copy { font-size: 13px; color: var(--text-4); }
+    .footer-blnks { display: flex; gap: 28px; }
+    .footer-blnks a { font-size: 13px; color: var(--text-4); text-decoration: none; transition: color .2s; }
+    .footer-blnks a:hover { color: var(--text-3); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 1024px) {
+      nav { padding: 0 32px; }
+      .max { padding: 0 32px; }
+      .hero { padding: 72px 32px 60px; grid-template-columns: 1fr; }
+      .hero-content { padding: 60px 0 0; }
+      .hero-visual { height: 380px; }
+      .float-card { left: 12px; }
+      .prob-grid { grid-template-columns: 1fr; gap: 14px; }
+      .hiw-layout { grid-template-columns: 1fr; gap: 48px; }
+      .hiw-photo { height: 280px; }
+      .b1,.b2,.b3,.b4,.b5 { grid-column: span 12; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .stat-cell:nth-child(2)::after { display: none; }
+      .test-grid { grid-template-columns: 1fr; gap: 14px; }
+      .cta-section { padding: 80px 32px; }
+      footer { padding: 60px 32px 36px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-bottom { padding-top: 28px; margin-top: 48px; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .max { padding: 0 20px; }
+      .hero { padding: 72px 20px 60px; }
+      .hero-h1 { font-size: 40px; }
+      .hero-ctas { flex-direction: column; }
+      .btn-hero-primary,.btn-hero-secondary { width: 100%; justify-content: center; }
+      .hero-stats { gap: 20px; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .stat-num { font-size: 38px; }
+      .footer-nav { grid-template-columns: repeat(2,1fr); }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .cta-btns { flex-direction: column; }
+      .btn-cta-dark,.btn-cta-outline { width: 100%; justify-content: center; }
+      .section { padding: 80px 0; }
+      .cta-section { padding: 80px 20px; }
+      footer { padding: 60px 20px 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo" aria-label="Tempho home">
+    <img src="./dbnavlogo.svg" alt="Tempho" height="36">
+  </a>
+  <div class="nav-links">
+    <a href="#how-it-works">For Homeowners</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#trust">Partners</a>
+    <a href="#testimonials">Reviews</a>
+  </div>
+  <a href="#cta" class="btn-pill btn-amber" style="margin-left:auto;">List Your Property</a>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-orb-1"></div>
+  <div class="hero-orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Trusted by Peel Region Housing &amp; The Salvation Army</span>
+    </div>
+
+    <h1 class="hero-h1">
+      Turn Your Property Into<br><em>Reliable</em> Rental Income
+    </h1>
+
+    <div class="hero-rule"></div>
+
+    <p class="hero-sub">
+      Tempho connects verified, pre-screened renters directly to your property —
+      no vacancies, no hassle, no uncertainty. Join 200+ homeowners earning
+      stable monthly income.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#cta" class="btn-pill btn-amber btn-hero-primary">
+        List Your Property — Free
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#cta" class="btn-pill btn-ghost btn-hero-secondary">Book a Free Call</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="h-stat">
+        <span class="h-stat-num">1,000+</span>
+        <span class="h-stat-label">Renters Housed</span>
+      </div>
+      <div class="h-divider"></div>
+      <div class="h-stat">
+        <span class="h-stat-num">200+</span>
+        <span class="h-stat-label">Homeowner Partners</span>
+      </div>
+      <div class="h-divider"></div>
+      <div class="h-stat">
+        <span class="h-stat-num">14 days</span>
+        <span class="h-stat-label">Avg. Placement Time</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <img
+      class="hero-img"
+      src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=900&auto=format&fit=crop&q=80"
+      alt="Beautiful family home"
+      loading="eager"
+    >
+    <div class="hero-img-overlay"></div>
+    <div class="float-card">
+      <div class="fc-label">Monthly Income</div>
+      <div class="fc-value">$2,400</div>
+      <div class="fc-change">↑ 12% vs last year</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROBLEMS ──────────────────────────────────────── -->
+<section class="section section-alt" aria-label="Homeowner challenges">
+  <div class="max">
+    <div class="section-head r">
+      <div class="eyebrow">The Landlord Struggle Is Real</div>
+      <h2 class="h2">Being a Landlord Shouldn't<br>Feel This Hard</h2>
+      <p class="lead">Most homeowners face the same painful cycle — month after month.</p>
+    </div>
+
+    <div class="prob-grid">
+      <div class="prob-card r d1">
+        <div class="prob-icon ic-org">😰</div>
+        <h3 class="prob-title">Endless Vacancies</h3>
+        <p class="prob-desc">Your unit sits empty for months while mortgage payments don't stop. Every day without a tenant is money lost — and stress gained.</p>
+      </div>
+      <div class="prob-card r d2">
+        <div class="prob-icon ic-teal">🔍</div>
+        <h3 class="prob-title">Tenant Screening Headaches</h3>
+        <p class="prob-desc">Sorting through unverified applicants, checking references, worrying if they'll actually pay on time — it becomes a full-time job you didn't sign up for.</p>
+      </div>
+      <div class="prob-card r d3">
+        <div class="prob-icon ic-purp">⚖️</div>
+        <h3 class="prob-title">Legal &amp; Compliance Risk</h3>
+        <p class="prob-desc">Navigating Ontario rental laws, lease agreements, and eviction rules is complex and stressful without an expert in your corner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ──────────────────────────────────── -->
+<section class="section" id="how-it-works" aria-label="How Tempho works">
+  <div class="max">
+    <div class="hiw-layout">
+      <div>
+        <div class="r">
+          <div class="eyebrow">How It Works</div>
+          <h2 class="h2">From Listing to Income<br>in 3 Simple Steps</h2>
+        </div>
+
+        <div class="hiw-steps" style="margin-top:48px;">
+          <div class="hiw-step r d1">
+            <div class="hiw-step-track">
+              <div class="step-circle active">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="hiw-body">
+              <h3 class="hiw-title">List Your Property (Free)</h3>
+              <p class="hiw-desc">Create your listing in minutes using our AI-powered voice tool. No photography needed — we handle it for you, end-to-end.</p>
+            </div>
+          </div>
+
+          <div class="hiw-step r d2">
+            <div class="hiw-step-track">
+              <div class="step-circle passive">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="hiw-body">
+              <h3 class="hiw-title">We Match Verified Renters</h3>
+              <p class="hiw-desc">Tempho pre-screens all applicants — income verification, references, background checks — and sends you only the best-fit matches.</p>
+            </div>
+          </div>
+
+          <div class="hiw-step r d3">
+            <div class="hiw-step-track">
+              <div class="step-circle passive">3</div>
+            </div>
+            <div class="hiw-body">
+              <h3 class="hiw-title">Collect Rent, Stress-Free</h3>
+              <p class="hiw-desc">Automated rent collection, lease management, and ongoing landlord support. We stay with you for the full tenancy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hiw-photo r">
+        <img
+          src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&auto=format&fit=crop&q=80"
+          alt="Homeowner reviewing lease documents"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BENEFITS ──────────────────────────────────────── -->
+<section class="section section-alt" aria-label="Benefits of Tempho">
+  <div class="max">
+    <div class="section-head r">
+      <div class="eyebrow">Why Tempho</div>
+      <h2 class="h2">Everything a Landlord Needs,<br>Nothing They Don't</h2>
+    </div>
+
+    <div class="bento">
+      <div class="b-card b1 r d1">
+        <div class="b-tag tag-g">Verified</div>
+        <h3 class="b-title">Pre-Screened Tenants Only</h3>
+        <p class="b-desc">Every renter is verified for income, references, and identity before they ever see your listing. No surprises, no risk.</p>
+      </div>
+
+      <div class="b-card b2 gold r d2">
+        <div class="b-big" data-count="true" data-target="14">14</div>
+        <h3 class="b-title">Days to Place a Tenant</h3>
+        <p class="b-desc">Our active renter network means your property gets qualified applicants within days, not months. Say goodbye to empty units.</p>
+      </div>
+
+      <div class="b-card b3 r d1">
+        <div class="b-tag tag-p">AI-Powered</div>
+        <h3 class="b-title">Voice Listing in Minutes</h3>
+        <p class="b-desc">Speak about your property and we'll generate a professional listing instantly — no writing required.</p>
+      </div>
+
+      <div class="b-card b4 r d2">
+        <h3 class="b-title">Full Legal Protection</h3>
+        <p class="b-desc">Ontario-compliant leases, dispute guidance, and legal templates included with every listing.</p>
+      </div>
+
+      <div class="b-card b5 r d3">
+        <h3 class="b-title">Automated Rent Collection</h3>
+        <p class="b-desc">Direct deposits, payment reminders, and late-fee automation. No more chasing rent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST / STATS ─────────────────────────────────── -->
+<section class="section" id="trust" aria-label="Trust and statistics">
+  <div class="max">
+    <div class="stats-row r">
+      <div class="stat-cell">
+        <div class="stat-num" data-count="true" data-target="1000" data-suffix="+">1,000+</div>
+        <div class="stat-label">Renters housed through Tempho</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Average landlord satisfaction score</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" data-count="true" data-target="14" data-suffix=" days">14 days</div>
+        <div class="stat-label">Average time to place a tenant</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">$0</div>
+        <div class="stat-label">Upfront cost to list your property</div>
+      </div>
+    </div>
+
+    <div class="r">
+      <div class="partners-eyebrow">Trusted Partners &amp; Affiliates</div>
+      <div class="partners-list">
+        <div class="partner-badge">Peel Region Housing</div>
+        <div class="partner-badge">The Salvation Army</div>
+        <div class="partner-badge">City of Brampton</div>
+        <div class="partner-badge">ACCES Employment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ──────────────────────────────────── -->
+<section class="section section-alt" id="testimonials" aria-label="Homeowner testimonials">
+  <div class="max">
+    <div class="section-head r">
+      <div class="eyebrow">What Homeowners Say</div>
+      <h2 class="h2">Real Landlords, Real Results</h2>
+    </div>
+
+    <div class="test-grid">
+      <div class="test-card r d1">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"I was skeptical at first, but Tempho found me a wonderful tenant within 10 days. The screening process was thorough — I finally feel confident about who's living in my home."</p>
+        <div class="test-author">
+          <div class="test-avatar">👩</div>
+          <div>
+            <div class="test-name">Patricia O.</div>
+            <div class="test-loc">Homeowner, Mississauga</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card featured r d2">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"No more worrying about vacancies. Tempho's team handled everything — from listing to lease signing. I just received my first rent payment last week!"</p>
+        <div class="test-author">
+          <div class="test-avatar">👨</div>
+          <div>
+            <div class="test-name">David K.</div>
+            <div class="test-loc">Homeowner, Brampton</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card r d3">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"The AI listing tool saved me hours. I spoke for 2 minutes and had a professional listing ready. Tempho genuinely cares about both sides of the rental equation."</p>
+        <div class="test-author">
+          <div class="test-avatar">👩🏾</div>
+          <div>
+            <div class="test-name">Amara S.</div>
+            <div class="test-loc">Homeowner, Toronto</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ─────────────────────────────────────── -->
+<section class="cta-section" id="cta" aria-label="Call to action">
+  <div class="cta-inner">
+    <div class="r">
+      <div class="eyebrow">Ready to Get Started?</div>
+      <h2 class="cta-h2">Your Property<br>Deserves Better.</h2>
+      <p class="cta-sub">Join 200+ homeowners who've made the switch to stress-free landlording. List free today or book a 15-minute call with our team — no commitment required.</p>
+    </div>
+    <div class="r d2">
+      <div class="cta-btns">
+        <a href="#" class="btn-cta-dark">
+          List Your Property — It's Free
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#" class="btn-cta-outline">Book a 15-min Call</a>
+      </div>
+      <p class="cta-reassurance">✓ Free to list &nbsp;&nbsp; ✓ No long-term contracts &nbsp;&nbsp; ✓ Cancel anytime</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────── -->
+<footer aria-label="Site footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        <img src="./dbnavlogo.svg" alt="Tempho" height="32">
+      </div>
+      <p class="footer-tagline">Connecting homeowners with verified renters. Safe housing for newcomers, young professionals, and minority renters.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+        <a href="#" class="social-icon" aria-label="Twitter">tw</a>
+        <a href="#" class="social-icon" aria-label="Instagram">ig</a>
+      </div>
+    </div>
+
+    <div class="footer-nav">
+      <div>
+        <div class="fn-head">For Homeowners</div>
+        <div class="fn-links">
+          <a href="#">List Your Property</a>
+          <a href="#">How It Works</a>
+          <a href="#">Pricing</a>
+          <a href="#">Landlord Resources</a>
+        </div>
+      </div>
+      <div>
+        <div class="fn-head">Company</div>
+        <div class="fn-links">
+          <a href="#">About Tempho</a>
+          <a href="#">Our Mission</a>
+          <a href="#">Partners</a>
+          <a href="#">Careers</a>
+        </div>
+      </div>
+      <div>
+        <div class="fn-head">Support</div>
+        <div class="fn-links">
+          <a href="#">Help Centre</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 Tempho Inc. All rights reserved.</span>
+    <div class="footer-blnks">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── Scroll reveal ──────────────────────────────────── */
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -56px 0px' });
+  document.querySelectorAll('.r').forEach(el => ro.observe(el));
+
+  /* ── Count-up ───────────────────────────────────────── */
+  function countUp(el) {
+    const target = +el.dataset.target;
+    const suffix = el.dataset.suffix || '';
+    const dur    = 1600;
+    const steps  = 60;
+    let   step   = 0;
+    const tick   = setInterval(() => {
+      step++;
+      const val = Math.round((step / steps) * target);
+      el.textContent = (target >= 100 ? val.toLocaleString() : val) + suffix;
+      if (step >= steps) { el.textContent = (target >= 100 ? target.toLocaleString() : target) + suffix; clearInterval(tick); }
+    }, dur / steps);
+  }
+
+  const co = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); }
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-count="true"]').forEach(el => co.observe(el));
+
+  /* ── Nav scroll tint ────────────────────────────────── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 24);
+  }, { passive: true });
+</script>
+</body>
+</html>

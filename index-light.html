@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tempho — Turn Your Property Into Reliable Rental Income</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Tokens ─────────────────────────────────────── */
+    :root {
+      --cream:     #F7F3EC;
+      --white:     #FFFFFF;
+      --black:     #0F0E0C;
+      --near-black:#1A1918;
+      --amber:     #E8A030;
+      --amber-lt:  #FEF3E2;
+      --amber-dk:  #C88020;
+      --green:     #3D7A5A;
+      --text-1:    #1A1918;
+      --text-2:    #6B6860;
+      --text-3:    #9B9690;
+      --text-4:    #4A4A48;
+      --border:    #E8E4DC;
+      --shadow-sm: 0 1px 8px rgba(0,0,0,.06);
+      --shadow-md: 0 4px 24px rgba(0,0,0,.08);
+      --r-sm:  12px;
+      --r-md:  16px;
+      --r-lg:  20px;
+      --r-xl:  24px;
+      --r-pill:9999px;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans:  'DM Sans', system-ui, sans-serif;
+    }
+
+    /* ─── Reset ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--text-1); background: var(--cream); line-height: 1; -webkit-font-smoothing: antialiased; }
+    img  { display: block; width: 100%; object-fit: cover; }
+    a    { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+
+    /* ─── Utility ────────────────────────────────────── */
+    .container { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 80px; }
+    .eyebrow   { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); font-family: var(--sans); }
+    .section-h { font-family: var(--serif); font-size: 48px; font-weight: 700; line-height: 1.15; color: var(--text-1); }
+    .section-sub { font-size: 18px; color: var(--text-2); line-height: 1.6; }
+
+    /* ─── Reveal animation ───────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+    .reveal-delay-5 { transition-delay: .5s; }
+
+    /* ─── NAV ────────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      height: 80px;
+      display: flex; align-items: center;
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow .3s;
+    }
+    .nav.scrolled { box-shadow: var(--shadow-md); }
+    .nav .container { display: flex; align-items: center; gap: 0; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--amber);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .nav-mark span { font-family: var(--serif); font-size: 18px; font-weight: 700; color: #fff; line-height: 1; }
+    .nav-brand { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--text-1); }
+    .nav-spacer { flex: 1; }
+    .nav-links { display: flex; align-items: center; gap: 40px; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-2); transition: color .2s; }
+    .nav-links a:first-child { color: var(--text-1); }
+    .nav-links a:hover { color: var(--text-1); }
+    .nav-cta {
+      display: inline-flex; align-items: center;
+      background: var(--near-black); color: #fff;
+      border-radius: var(--r-pill); padding: 12px 28px;
+      font-size: 14px; font-weight: 600;
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: #2D2C2A; transform: translateY(-1px); }
+
+    /* ─── HERO ───────────────────────────────────────── */
+    .hero {
+      background: var(--cream);
+      padding: 0 0;
+      display: flex;
+      min-height: 720px;
+      overflow: hidden;
+    }
+    .hero .container { display: flex; align-items: center; gap: 80px; padding-block: 0; }
+    .hero-left { flex: 0 0 580px; display: flex; flex-direction: column; gap: 28px; padding-block: 80px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--amber); border-radius: var(--r-pill);
+      padding: 6px 16px; width: fit-content;
+    }
+    .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+    .hero-badge span { font-size: 12px; font-weight: 600; color: #fff; font-family: var(--sans); }
+    .hero-h {
+      font-family: var(--serif); font-size: 60px; font-weight: 700;
+      line-height: 1.1; color: var(--text-1);
+    }
+    .hero-sub { font-size: 18px; color: var(--text-2); line-height: 1.6; max-width: 480px; }
+    .hero-ctas { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--amber); color: #fff;
+      border-radius: var(--r-pill); padding: 16px 36px;
+      font-size: 16px; font-weight: 600;
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn-primary:hover { background: var(--amber-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,160,48,.35); }
+    .btn-secondary {
+      display: inline-flex; align-items: center;
+      background: transparent; color: var(--text-1);
+      border: 1.5px solid var(--border); border-radius: var(--r-pill); padding: 16px 36px;
+      font-size: 16px; font-weight: 600;
+      transition: border-color .2s, transform .15s;
+    }
+    .btn-secondary:hover { border-color: var(--text-2); transform: translateY(-2px); }
+    .hero-trust { font-size: 13px; color: var(--text-3); }
+    .hero-right {
+      flex: 1; position: relative;
+      border-radius: var(--r-xl); overflow: hidden;
+      height: 560px; min-width: 0;
+    }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-income-card {
+      position: absolute; bottom: 28px; left: 28px;
+      background: #fff; border-radius: var(--r-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-md);
+      min-width: 170px;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+    .income-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-3); }
+    .income-value { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--text-1); margin-top: 2px; }
+    .income-trend { font-size: 12px; font-weight: 500; color: var(--green); margin-top: 2px; }
+
+    /* ─── STATS BAR ──────────────────────────────────── */
+    .stats-bar { background: var(--white); border-bottom: 1px solid var(--border); }
+    .stats-bar .container { display: flex; align-items: center; padding-block: 36px; }
+    .stat { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .stat-value { font-family: var(--serif); font-size: 40px; font-weight: 700; color: var(--amber); line-height: 1; }
+    .stat-label { font-size: 14px; color: var(--text-2); }
+    .stat-divider { width: 1px; height: 56px; background: var(--border); margin-inline: 24px; flex-shrink: 0; }
+
+    /* ─── SECTION SCAFFOLD ───────────────────────────── */
+    .section { padding-block: 100px; }
+    .section-header { display: flex; flex-direction: column; gap: 16px; margin-bottom: 56px; }
+    .section-header .section-h { max-width: 640px; }
+
+    /* ─── PROBLEMS ───────────────────────────────────── */
+    .problems { background: var(--cream); }
+    .prob-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .prob-card {
+      background: var(--white); border-radius: var(--r-lg);
+      padding: 32px; display: flex; flex-direction: column; gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .prob-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .prob-icon {
+      width: 48px; height: 48px; border-radius: var(--r-sm);
+      background: var(--amber-lt);
+      display: grid; place-items: center; font-size: 22px;
+    }
+    .prob-h { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--text-1); }
+    .prob-t { font-size: 14px; color: var(--text-2); line-height: 1.65; }
+
+    /* ─── HOW IT WORKS ───────────────────────────────── */
+    .how { background: var(--white); }
+    .how .container { display: flex; align-items: center; gap: 80px; }
+    .how-left { flex: 0 0 500px; display: flex; flex-direction: column; gap: 40px; }
+    .how-steps { display: flex; flex-direction: column; gap: 28px; }
+    .how-step { display: flex; gap: 20px; }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      font-size: 14px; font-weight: 700; color: #fff; font-family: var(--sans);
+    }
+    .step-num.active { background: var(--amber); }
+    .step-num.inactive { background: var(--near-black); }
+    .step-body { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; }
+    .step-h { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--text-1); }
+    .step-t { font-size: 14px; color: var(--text-2); line-height: 1.65; }
+    .how-right { flex: 1; border-radius: var(--r-lg); overflow: hidden; height: 520px; }
+    .how-right img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ─── BENEFITS ───────────────────────────────────── */
+    .benefits { background: var(--cream); }
+    .ben-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-bottom: 24px; }
+    .ben-row2  { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
+    .ben-card {
+      border-radius: var(--r-lg); padding: 36px;
+      display: flex; flex-direction: column; gap: 16px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .ben-card:hover { transform: translateY(-4px); }
+    .ben-card.amber { background: var(--amber); }
+    .ben-card.white { background: var(--white); box-shadow: var(--shadow-sm); }
+    .ben-card.white:hover { box-shadow: var(--shadow-md); }
+    .ben-icon { font-size: 28px; }
+    .ben-h { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.2; }
+    .ben-card.amber .ben-h { color: #fff; }
+    .ben-card.white .ben-h { color: var(--text-1); }
+    .ben-t { font-size: 14px; line-height: 1.65; }
+    .ben-card.amber .ben-t { color: var(--amber-lt); }
+    .ben-card.white .ben-t { color: var(--text-2); }
+
+    /* ─── TRUST ──────────────────────────────────────── */
+    .trust { background: var(--white); padding-block: 80px; }
+    .trust-inner {
+      background: var(--cream); border-radius: var(--r-xl);
+      padding: 64px 80px; display: flex; flex-direction: column; gap: 48px;
+    }
+    .trust-header { display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
+    .trust-header .section-h { font-size: 44px; }
+    .partner-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+    .partner-card {
+      background: var(--white); border-radius: var(--r-sm);
+      padding: 20px 28px; text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform .2s;
+    }
+    .partner-card:hover { transform: translateY(-2px); }
+    .partner-card span { font-size: 15px; font-weight: 600; color: var(--text-1); }
+
+    /* ─── TESTIMONIALS ───────────────────────────────── */
+    .testimonials { background: var(--cream); }
+    .test-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .test-card {
+      border-radius: var(--r-lg); padding: 40px;
+      display: flex; flex-direction: column; gap: 20px;
+      transition: transform .2s;
+    }
+    .test-card:hover { transform: translateY(-4px); }
+    .test-card.white { background: var(--white); box-shadow: var(--shadow-sm); }
+    .test-card.amber { background: var(--amber); }
+    .test-stars { font-size: 18px; }
+    .test-card.white .test-stars { color: var(--amber); }
+    .test-card.amber .test-stars { color: #fff; }
+    .test-q { font-family: var(--serif); font-size: 16px; line-height: 1.75; }
+    .test-card.white .test-q { color: var(--text-1); }
+    .test-card.amber .test-q { color: #fff; }
+    .test-divider { height: 1px; }
+    .test-card.white .test-divider { background: var(--border); }
+    .test-card.amber .test-divider { background: var(--amber-dk); }
+    .test-footer { display: flex; align-items: center; gap: 14px; }
+    .test-avatar {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      font-size: 13px; font-weight: 700; font-family: var(--sans);
+    }
+    .test-avatar.amber-bg { background: var(--amber); color: #fff; }
+    .test-avatar.white-bg { background: #fff; color: var(--amber); }
+    .test-avatar.green-bg  { background: var(--green); color: #fff; }
+    .test-name { font-size: 15px; font-weight: 700; }
+    .test-card.white .test-name { color: var(--text-1); }
+    .test-card.amber .test-name { color: #fff; }
+    .test-role { font-size: 13px; margin-top: 2px; }
+    .test-card.white .test-role { color: var(--text-3); }
+    .test-card.amber .test-role { color: var(--amber-lt); }
+
+    /* ─── FINAL CTA ──────────────────────────────────── */
+    .final-cta {
+      background: var(--near-black);
+      padding-block: 100px;
+    }
+    .final-cta .container { display: flex; flex-direction: column; gap: 36px; }
+    .cta-h { font-family: var(--serif); font-size: 64px; font-weight: 700; line-height: 1.1; color: var(--cream); max-width: 780px; }
+    .cta-sub { font-size: 18px; color: var(--text-3); line-height: 1.65; max-width: 620px; }
+    .cta-btns { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 8px; }
+    .btn-cta-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--amber); color: #fff;
+      border-radius: var(--r-pill); padding: 18px 48px;
+      font-size: 18px; font-weight: 600;
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn-cta-primary:hover { background: var(--amber-dk); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(232,160,48,.4); }
+    .btn-cta-secondary {
+      display: inline-flex; align-items: center;
+      background: transparent; color: var(--text-3);
+      border: 1.5px solid #3D3B38; border-radius: var(--r-pill); padding: 18px 48px;
+      font-size: 18px; font-weight: 600;
+      transition: border-color .2s, color .2s, transform .15s;
+    }
+    .btn-cta-secondary:hover { border-color: var(--text-3); color: var(--cream); transform: translateY(-2px); }
+    .cta-trust { font-size: 14px; color: var(--text-4); }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    .footer { background: var(--black); padding: 64px 0 40px; }
+    .footer-top { display: flex; gap: 80px; align-items: flex-start; margin-bottom: 48px; }
+    .footer-logo-block { flex: 0 0 300px; display: flex; flex-direction: column; gap: 16px; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; }
+    .footer-mark {
+      width: 28px; height: 28px; border-radius: 6px;
+      background: var(--amber); display: grid; place-items: center;
+    }
+    .footer-mark span { font-family: var(--serif); font-size: 14px; font-weight: 700; color: #fff; line-height: 1; }
+    .footer-brand { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--cream); }
+    .footer-tagline { font-size: 13px; color: var(--text-2); line-height: 1.65; }
+    .footer-links { display: flex; gap: 80px; flex: 1; }
+    .footer-col { display: flex; flex-direction: column; gap: 16px; }
+    .footer-col-head { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); }
+    .footer-col a { font-size: 14px; color: var(--text-2); transition: color .2s; }
+    .footer-col a:hover { color: var(--cream); }
+    .footer-divider { height: 1px; background: #1E1D1A; margin-bottom: 24px; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .footer-copy { font-size: 12px; color: var(--text-4); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: 12px; color: var(--text-4); transition: color .2s; }
+    .footer-legal a:hover { color: var(--text-2); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .container { padding-inline: 40px; }
+      .hero-h   { font-size: 48px; }
+      .hero-left { flex: 0 0 480px; }
+      .cta-h    { font-size: 52px; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding-inline: 20px; }
+      .nav-links { display: none; }
+      .nav-cta   { padding: 10px 20px; font-size: 13px; }
+
+      .hero .container { flex-direction: column; gap: 0; padding-block: 0; }
+      .hero-left { flex: none; width: 100%; padding: 40px 0 32px; gap: 20px; }
+      .hero-h    { font-size: 34px; }
+      .hero-sub  { font-size: 15px; }
+      .btn-primary, .btn-secondary { padding: 15px 28px; font-size: 15px; }
+      .hero-ctas { flex-direction: column; width: 100%; }
+      .hero-ctas .btn-primary, .hero-ctas .btn-secondary { width: 100%; justify-content: center; }
+      .hero-right { width: 100%; height: 240px; border-radius: 16px 16px 0 0; margin-inline: 0; }
+      .hero-income-card { display: none; }
+      .hero { min-height: unset; }
+
+      .section { padding-block: 56px; }
+      .section-h     { font-size: 28px; }
+      .section-sub   { font-size: 15px; }
+      .section-header { margin-bottom: 32px; }
+      .eyebrow       { font-size: 10px; letter-spacing: 2px; }
+
+      .stats-bar .container { gap: 0; }
+      .stat-value    { font-size: 26px; }
+      .stat-divider  { margin-inline: 12px; height: 36px; }
+      .stat-label    { font-size: 11px; }
+
+      .prob-grid { grid-template-columns: 1fr; }
+      .ben-grid  { grid-template-columns: 1fr; }
+      .ben-row2  { grid-template-columns: 1fr; }
+      .test-grid { grid-template-columns: 1fr; }
+      .partner-row { grid-template-columns: repeat(2,1fr); gap: 12px; }
+
+      .how .container { flex-direction: column; gap: 32px; }
+      .how-left { flex: none; width: 100%; gap: 28px; }
+      .how-right { width: 100%; height: 200px; }
+
+      .trust-inner { padding: 36px 24px; gap: 32px; }
+      .trust-header .section-h { font-size: 28px; }
+
+      .cta-h     { font-size: 34px; }
+      .cta-sub   { font-size: 15px; }
+      .btn-cta-primary, .btn-cta-secondary { padding: 17px 28px; font-size: 15px; }
+      .cta-btns  { flex-direction: column; width: 100%; }
+      .cta-btns .btn-cta-primary, .cta-btns .btn-cta-secondary { width: 100%; justify-content: center; }
+
+      .footer-top { flex-direction: column; gap: 40px; }
+      .footer-logo-block { flex: none; }
+      .footer-links { flex-wrap: wrap; gap: 36px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+
+      .ben-card, .prob-card, .test-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ─────────────────────────────────────────── -->
+  <header class="nav" id="nav">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <div class="nav-mark"><span>T</span></div>
+        <span class="nav-brand">tempho</span>
+      </a>
+      <div class="nav-spacer"></div>
+      <nav class="nav-links">
+        <a href="#how">For Landlords</a>
+        <a href="#how">How It Works</a>
+        <a href="#trust">Success Stories</a>
+        <a href="#trust">Partners</a>
+      </nav>
+      <div class="nav-spacer"></div>
+      <a href="#cta" class="nav-cta">List Your Property</a>
+    </div>
+  </header>
+
+  <!-- ── HERO ────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-left">
+        <div class="hero-badge reveal">
+          <div class="hero-badge-dot"></div>
+          <span>1,000+ Families Housed</span>
+        </div>
+        <p class="eyebrow reveal reveal-delay-1">For Homeowners</p>
+        <h1 class="hero-h reveal reveal-delay-2">Turn Your Property Into Reliable Rental Income</h1>
+        <p class="hero-sub reveal reveal-delay-3">Tempho connects verified, pre-screened tenants to your property. Zero vacancies, full peace of mind — managed by experts who care.</p>
+        <div class="hero-ctas reveal reveal-delay-4">
+          <a href="#cta" class="btn-primary">List My Property Free</a>
+          <a href="#cta" class="btn-secondary">Book a 15-min Call</a>
+        </div>
+        <p class="hero-trust reveal reveal-delay-5">✓ Free to list &nbsp;✓ No long-term contracts &nbsp;✓ Cancel anytime</p>
+      </div>
+      <div class="hero-right reveal reveal-delay-2">
+        <img
+          src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900&q=80&auto=format&fit=crop"
+          alt="Modern home exterior"
+          loading="eager"
+        />
+        <div class="hero-income-card">
+          <div class="income-label">Monthly Income</div>
+          <div class="income-value">$2,400</div>
+          <div class="income-trend">↑ 12% this month</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS ────────────────────────────────────────── -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stat reveal">
+        <div class="stat-value" data-count="1000">1,000+</div>
+        <div class="stat-label">Renters Housed</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat reveal reveal-delay-1">
+        <div class="stat-value">4.9★</div>
+        <div class="stat-label">Landlord Rating</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat reveal reveal-delay-2">
+        <div class="stat-value">14 days</div>
+        <div class="stat-label">Avg. Placement Time</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat reveal reveal-delay-3">
+        <div class="stat-value">$0</div>
+        <div class="stat-label">Vacancy Costs for Partners</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROBLEMS ─────────────────────────────────────── -->
+  <section class="section problems" id="problems">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow reveal">The Landlord Struggle</p>
+        <h2 class="section-h reveal reveal-delay-1">Being a Landlord Shouldn't Feel This Hard</h2>
+        <p class="section-sub reveal reveal-delay-2">Most homeowners face the same exhausting cycle. Tempho breaks it.</p>
+      </div>
+      <div class="prob-grid">
+        <div class="prob-card reveal">
+          <div class="prob-icon">⏰</div>
+          <h3 class="prob-h">Long Vacancy Periods</h3>
+          <p class="prob-t">Every empty week costs you money. Finding reliable tenants takes months of screening and waiting.</p>
+        </div>
+        <div class="prob-card reveal reveal-delay-1">
+          <div class="prob-icon">📋</div>
+          <h3 class="prob-h">Difficult Tenants</h3>
+          <p class="prob-t">Late payments, property damage, and lease disputes drain your energy and erode your returns.</p>
+        </div>
+        <div class="prob-card reveal reveal-delay-2">
+          <div class="prob-icon">🔧</div>
+          <h3 class="prob-h">Maintenance Nightmares</h3>
+          <p class="prob-t">Unplanned repairs at inconvenient times. No system, no support — just calls from stressed tenants.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ──────────────────────────────────── -->
+  <section class="section how" id="how">
+    <div class="container">
+      <div class="how-left">
+        <div>
+          <p class="eyebrow reveal">How It Works</p>
+          <h2 class="section-h reveal reveal-delay-1" style="margin-top:14px;">From Listing to Income in 3 Simple Steps</h2>
+        </div>
+        <div class="how-steps">
+          <div class="how-step reveal reveal-delay-2">
+            <div class="step-num active">01</div>
+            <div class="step-body">
+              <h3 class="step-h">List Your Property</h3>
+              <p class="step-t">Create a listing in minutes using our voice AI or simple form. Add photos, set your preferences.</p>
+            </div>
+          </div>
+          <div class="how-step reveal reveal-delay-3">
+            <div class="step-num inactive">02</div>
+            <div class="step-body">
+              <h3 class="step-h">We Match &amp; Screen Tenants</h3>
+              <p class="step-t">Tempho pre-screens all applicants: employment, references, and background checks. You approve.</p>
+            </div>
+          </div>
+          <div class="how-step reveal reveal-delay-4">
+            <div class="step-num inactive">03</div>
+            <div class="step-body">
+              <h3 class="step-h">Collect Stable Monthly Income</h3>
+              <p class="step-t">Rent deposited directly to your account. Ongoing support from our team for any issues.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="how-right reveal reveal-delay-1">
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80&auto=format&fit=crop"
+          alt="Homeowner and tenant"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BENEFITS ──────────────────────────────────────── -->
+  <section class="section benefits" id="benefits">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow reveal">Why Tempho</p>
+        <h2 class="section-h reveal reveal-delay-1">Everything You Need, Nothing You Don't</h2>
+      </div>
+      <div class="ben-grid">
+        <div class="ben-card amber reveal">
+          <div class="ben-icon">🛡️</div>
+          <h3 class="ben-h">Pre-Screened Tenants Only</h3>
+          <p class="ben-t">Every renter is verified: employment, income, references, and background. You never deal with unknowns.</p>
+        </div>
+        <div class="ben-card white reveal reveal-delay-1">
+          <div class="ben-icon">💰</div>
+          <h3 class="ben-h">Guaranteed Rent Payments</h3>
+          <p class="ben-t">Direct deposits on the 1st. No chasing. No delays. Stable income you can actually plan around.</p>
+        </div>
+        <div class="ben-card white reveal reveal-delay-2">
+          <div class="ben-icon">📞</div>
+          <h3 class="ben-h">Full Tenant Support Team</h3>
+          <p class="ben-t">Our team handles tenant requests, maintenance coordination, and disputes — so you don't have to.</p>
+        </div>
+      </div>
+      <div class="ben-row2">
+        <div class="ben-card white reveal">
+          <div class="ben-icon">🏘️</div>
+          <h3 class="ben-h">Social Impact That Matters</h3>
+          <p class="ben-t">Your property helps newcomers and minority renters find safe housing. Backed by Peel Region Housing &amp; The Salvation Army.</p>
+        </div>
+        <div class="ben-card white reveal reveal-delay-1">
+          <div class="ben-icon">📱</div>
+          <h3 class="ben-h">AI-Powered Listing in Minutes</h3>
+          <p class="ben-t">Describe your property by voice. Our AI creates the full listing instantly — photos, pricing, preferences.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TRUST ─────────────────────────────────────────── -->
+  <section class="trust" id="trust">
+    <div class="container">
+      <div class="trust-inner reveal">
+        <div class="trust-header">
+          <p class="eyebrow">Trusted Partners</p>
+          <h2 class="section-h" style="font-size:44px;">Backed by Organizations That Care</h2>
+          <p class="section-sub" style="font-size:16px;">We work alongside leading housing authorities and social organizations to ensure every placement is safe and supported.</p>
+        </div>
+        <div class="partner-row">
+          <div class="partner-card"><span>Peel Region Housing</span></div>
+          <div class="partner-card"><span>The Salvation Army</span></div>
+          <div class="partner-card"><span>ACCES Employment</span></div>
+          <div class="partner-card"><span>Immigrant Services</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ──────────────────────────────────── -->
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow reveal">What Homeowners Say</p>
+        <h2 class="section-h reveal reveal-delay-1">Real Landlords, Real Results</h2>
+      </div>
+      <div class="test-grid">
+        <div class="test-card white reveal">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-q">"Tempho handled everything. I listed my property, they found a great tenant within 2 weeks, and rent has been on time every month for 14 months. Couldn't ask for more."</p>
+          <div class="test-divider"></div>
+          <div class="test-footer">
+            <div class="test-avatar amber-bg">MK</div>
+            <div>
+              <div class="test-name">Michael K.</div>
+              <div class="test-role">Homeowner, Mississauga</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card amber reveal reveal-delay-1">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-q">"I was skeptical at first, but Tempho placed a family within 10 days. They do all the screening — I just approved. It's been stress-free ever since."</p>
+          <div class="test-divider"></div>
+          <div class="test-footer">
+            <div class="test-avatar white-bg">SA</div>
+            <div>
+              <div class="test-name">Sarah A.</div>
+              <div class="test-role">Homeowner, Brampton</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card white reveal reveal-delay-2">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-q">"The social mission matters to me. My tenants are a family new to Canada — they're wonderful people and my property is in perfect shape. Win-win."</p>
+          <div class="test-divider"></div>
+          <div class="test-footer">
+            <div class="test-avatar green-bg">RN</div>
+            <div>
+              <div class="test-name">Rita N.</div>
+              <div class="test-role">Homeowner, Etobicoke</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINAL CTA ─────────────────────────────────────── -->
+  <section class="final-cta" id="cta">
+    <div class="container">
+      <p class="eyebrow reveal">Ready to Get Started?</p>
+      <h2 class="cta-h reveal reveal-delay-1">Your Property Deserves Better.</h2>
+      <p class="cta-sub reveal reveal-delay-2">Join 200+ homeowners who've made the switch to stress-free landlording. List free today or book a 15-minute call with our team — no commitment required.</p>
+      <div class="cta-btns reveal reveal-delay-3">
+        <a href="#" class="btn-cta-primary">List My Property Free →</a>
+        <a href="#" class="btn-cta-secondary">Book a 15-min Call</a>
+      </div>
+      <p class="cta-trust reveal reveal-delay-4">✓ Free to list &nbsp;&nbsp;✓ No long-term contracts &nbsp;&nbsp;✓ Cancel anytime</p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-logo-block">
+          <div class="footer-logo">
+            <div class="footer-mark"><span>T</span></div>
+            <span class="footer-brand">tempho</span>
+          </div>
+          <p class="footer-tagline">Safe housing for newcomers, young professionals, and minority renters — powered by verified homeowners.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <span class="footer-col-head">For Landlords</span>
+            <a href="#">List Your Property</a>
+            <a href="#">How It Works</a>
+            <a href="#">Pricing</a>
+            <a href="#">FAQ</a>
+          </div>
+          <div class="footer-col">
+            <span class="footer-col-head">Company</span>
+            <a href="#">About Us</a>
+            <a href="#">Mission</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+          </div>
+          <div class="footer-col">
+            <span class="footer-col-head">Renters</span>
+            <a href="#">Find Housing</a>
+            <a href="#">Verified Listings</a>
+            <a href="#">Resources</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2024 Tempho Inc. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky nav shadow
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Trigger hero reveals immediately
+    document.querySelectorAll('.hero .reveal').forEach(el => {
+      el.classList.add('visible');
+    });
+  </script>
+</body>
+</html>

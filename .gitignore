@@ -1,0 +1,9 @@
+# Ignore everything
+*
+
+# Track only these files
+!index.html
+!index-light.html
+!index-dark.html
+!dbnavlogo.svg
+!.gitignore
